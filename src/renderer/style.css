@@ -352,6 +352,17 @@ html, body {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
   object-fit: cover;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.player__thumb:hover {
+  filter: brightness(1.15);
+}
+
+/* Single-track repeat is on. */
+.player__thumb.is-repeat {
+  box-shadow: 0 0 0 1.5px #7fb5ff, 0 0 8px rgba(127, 181, 255, 0.65);
 }
 
 .player__info {

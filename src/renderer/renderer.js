@@ -48,6 +48,18 @@ let hasMoreVideos = false;
 let isLoadingMore = false;
 let isShuffleRepeat = false;
 
+// "Repeat this one track" is toggled by clicking the cover art. It deliberately lasts only
+// for the track it was turned on for: every playTrack() switches it back off.
+function setRepeatOne(on) {
+  audio.loop = on;
+  playerThumb.classList.toggle('is-repeat', on);
+}
+
+playerThumb.addEventListener('click', () => {
+  if (!audio.src) return;
+  setRepeatOne(!audio.loop);
+});
+
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -408,6 +420,7 @@ async function playTrack(index) {
   if (!media) return;
 
   currentIndex = index;
+  setRepeatOne(false);
   if (currentView === 'playlist' || currentView === 'channel') {
     renderQueue();
   }
