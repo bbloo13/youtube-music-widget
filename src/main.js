@@ -13,6 +13,7 @@ app.setName('youtube-music-widget');
 
 const ytMusic = require('./ytMusicService');
 const diagnostics = require('./diagnostics');
+const { setupUpdateCheck } = require('./updateCheck');
 
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'icon.png');
 const WIDTH = 280;
@@ -336,6 +337,7 @@ if (gotSingleInstanceLock) {
     registerIpcHandlers();
     createWindow();
     createTray();
+    setupUpdateCheck({ getWindow: () => mainWindow, appName: 'YouTube Music', log: m => diagnostics.log(m) });
   });
 }
 
