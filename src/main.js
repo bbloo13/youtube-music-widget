@@ -16,7 +16,7 @@ const diagnostics = require('./diagnostics');
 const { setupUpdateCheck } = require('./updateCheck');
 
 const ICON_PATH = path.join(__dirname, '..', 'assets', 'icon.png');
-const WIDTH = 280;
+const WIDTH = 300;
 const HEIGHT = 480;
 const MINI_HEIGHT = 104;
 
